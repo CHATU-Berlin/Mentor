@@ -1,0 +1,383 @@
+version: '3.1'
+config:
+  store_entities_as_slots: true
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
+intents:
+- isis:
+    use_entities: true
+- detail_isis:
+    use_entities: true
+- moses:
+    use_entities: true
+- qispos:
+    use_entities: true
+- pruefungsausschuss:
+    use_entities: true
+- freitagsrunde:
+    use_entities: true
+- sekretariat:
+    use_entities: true
+- asta:
+    use_entities: true
+- career_service:
+    use_entities: true
+- allgemeine_studienberatung:
+    use_entities: true
+- studienfachberatung:
+    use_entities: true
+- detail_qispos:
+    use_entities: true
+- detail_moses:
+    use_entities: true
+- detail_pruefungsausschuss:
+    use_entities: true
+- detail_studienfachberatung:
+    use_entities: true
+- detail_allgemeine_studienberatung:
+    use_entities: true
+- detail_asta:
+    use_entities: true
+- essen:
+    use_entities: true
+- people_search:
+    use_entities: true
+- application_status:
+    use_entities: true
+- exam_team:
+    use_entities: true
+entities:
+- language
+- debug
+slots:
+  language:
+    type: rasa.shared.core.slots.TextSlot
+    initial_value: deutsch
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: language
+  debug:
+    type: rasa.shared.core.slots.TextSlot
+    initial_value: false
+    mappings:
+    - type: from_entity
+      entity: debug
+responses:
+  utter_isis:
+  - buttons:
+    - payload: /detail_isis
+      title: More
+    condition:
+    - name: language
+      type: slot
+      value: english
+    text: |-
+      ISIS (Information System for Instructors and Students) is an electronic learning platform of TU Berlin.
+  - buttons:
+    - payload: /detail_isis
+      title: Mehr
+    text: |-
+      ISIS (Information System for Instructors and Students) ist ein elektronischer Lernplattform der TU Berlin.
+  utter_detail_isis:
+  - condition:
+    - name: language
+      type: slot
+      value: english
+    text: |-
+      On ISIS, you can download teaching materials, receive information of courses, submit homework and get it assessed. Electronic tests and digital tests can also be carried out. In addition, students can work together in wikis and discuss with each other via forums. 
+      On ISIS you can:
+      - Download teaching materials
+      - Discuss in forums
+      - Upload homework
+      - Take online exams
+
+      You can find more details here: [ISIS](https://isis.tu-berlin.de/?lang=en)
+  - text: |-
+      Auf ISIS werden Lehrmaterialien zum Download zur Verfügung gestellt, Informationen bekanntgegeben, Hausaufgaben eingereicht und bewertet sowie elektronische Tests bis hin zu digitalen Prüfungen durchgeführt. Außerdem kann in Wikis gemeinsam gearbeitet und über Foren miteinander diskutiert werden. 
+      Auf ISIS kannst du: 
+      - Lehrmaterialien herunterladen 
+      - In Foren diskutieren 
+      - Hausaufgaben hochladen 
+      - Online-Prüfungen belegen
+
+      Mehr dazu findest du hier: [ISIS](https://isis.tu-berlin.de)
+  utter_moses:
+  - buttons:
+    - payload: /detail_moses
+      title: More
+    condition:
+    - name: language
+      type: slot
+      value: english
+    text: |-
+      Moses is a system for planning and managing courses, exams and tutorials and replaces individual planning in the subject areas.
+  - buttons:
+    - payload: /detail_moses
+      title: Mehr
+    text: |-
+      Moses ist ein System zur Planung und Verwaltung von Lehrveranstaltungen, Klausuren und Tutorien und ersetzt die individuelle Planung in den Fachgebieten.
+  utter_detail_moses:
+  - condition:
+    - name: language
+      type: slot
+      value: english
+    text: |-
+      Based on the course schedules and the wishes of the participants, plans are calculated in each case, which can also be viewed and corrected in Moses. In addition, partial performances (e.g. homework criteria) can be entered for courses and exams can be registered. Until the introduction of the new campus management system, modules can also be edited and viewed on a transitional basis. 
+      On Moses you can: 
+      - Register/deregister exams 
+      - Find course catalog 
+      - Search for/plan modules 
+      - Register tutorials 
+
+      You can find more details here: [Moses](https://moseskonto.tu-berlin.de)
+  - text: |-
+      Anhand der Studienverlaufspläne und der Wünsche der Beteiligten werden jeweils Pläne berechnet, welche ebenfalls in Moses betrachtet und korrigiert werden können. Daneben können Teilleistungen (z.B. Hausaufgabenkriterien) zu Veranstaltungen eingetragen und Klausuranmeldungen durchgeführt werden. Bis zur Einführung des neuen Campusmanagementsystems können übergangsweise auch die Module bearbeitet und eingesehen werden. 
+      Auf Moses kannst du: 
+      - Prüfungen an/abmelden 
+      - Vorlesungsverzeichnis finden 
+      - Module suchen/planen 
+      - Tutorien anmelden 
+
+      Mehr dazu findest du hier: [Moses](https://moseskonto.tu-berlin.de)
+  utter_qispos:
+  - buttons:
+    - payload: /detail_qispos
+      title: More
+    condition:
+    - name: language
+      type: slot
+      value: english
+    text: |-
+      QISPOS (Qualitätsverbesserung im Internet durch Selbstbedienung Prüfungsorganisationssystem) is an online portal for the overview of the achieved credit points and the Transcript of Records.
+  - buttons:
+    - payload: /detail_qispos
+      title: Mehr
+    text: |-
+      QISPOS (Qualitätsverbesserung im Internet durch Selbstbedienung Prüfungsorganisationssystem) ist ein Online-Portal zur Übersicht der erbrachten Leistungspunkte und des Notenspiegels.
+  utter_detail_qispos:
+  - condition:
+    - name: language
+      type: slot
+      value: english
+    text: |-
+      On QISPOS you can: 
+      - View Transcript of Records 
+      - Download Achievement overview  
+
+      You can find more details here: [QISPOS](https://www.tu.berlin/en/pruefungen/examinations/qispos)
+  - text: |-
+      Auf QISPOS kannst du: 
+      - Notenspiegel einsehen 
+      - ECTS Bescheinigung (Leistungsnachweis) herunterladen 
+
+      Mehr dazu findest du hier: [QISPOS](https://www.tu.berlin/pruefungen/pruefungen/qispos)
+  utter_pruefungsausschuss:
+  - buttons:
+    - payload: /detail_pruefungsausschuss
+      title: More
+    condition:
+    - name: language
+      type: slot
+      value: english
+    text: |-
+      The examination board ensures that the provisions are complied with the respective examination regulations and is responsible for all related questions.
+  - buttons:
+    - payload: /detail_pruefungsausschuss
+      title: Mehr
+    text: |-
+      Der Prüfungsausschuss achtet darauf, dass die Bestimmungen der jeweiligen Prüfungsordnung eingehalten werden und ist für alle damit in Zusammenhang stehenden Fragen zuständig.
+  utter_detail_pruefungsausschuss:
+  - condition:
+    - name: language
+      type: slot
+      value: english
+    text: |-
+      It deals with all examination issues, not with study advising. For general questions about your course of study, as well as the procedure of submitting applications, please contact the Course Guidance (Student Advisory Service). 
+      At examination board you can: 
+      - Request extension of the thesis deadline 
+      - Get earned credits recognized 
+
+      You can find more information on the page of the respective study program: [Study_Programs](https://www.tu.berlin/en/studying/study-programs/all-programs-offered)
+  - text: |-
+      Er befasst sich mit allen Prüfungsfragen, nicht mit Studienberatung. Bitte wende dich bei allgemeinen Fragen zu deinem Studiengang sowie zum Vorgehen bei Antragstellung an die Studienfachberatung.
+      Bei Prüfungsausschuss kannst du: 
+      - Verlängerung der Frist von Abschlussarbeit beantragen 
+      - Leistungen anerkennen lassen
+
+      Mehr dazu findest du auf der Seite vom jeweiligen Studiengang: [Studiengänge](https://www.tu.berlin/studieren/studienangebot/gesamtes-studienangebot)
+  utter_asta:
+  - buttons:
+    - payload: /detail_asta
+      title: More
+    condition:
+    - name: language
+      type: slot
+      value: english
+    text: |-
+      The General Students’ Committee (the AStA, short for Allgemeiner Studierendenausschuss) represents the students of the Technische Universität Berlin.
+  - buttons:
+    - payload: /detail_asta
+      title: Mehr
+    text: |-
+      Der Allgemeine Studierendenausschuss, kurz AStA, vertritt die studentischen Interessen an der Technischen Universität Berlin.
+  utter_detail_asta:
+  - condition:
+    - name: language
+      type: slot
+      value: english
+    text: |-
+      Its first aim is to support students who want to get together and assert their rights against the university administration and other bodies. 
+      You can find more details here: [AStA](https://asta.tu-berlin.de/en/)
+  - text: |-
+      Vor allem hilft der AStA Studierenden dabei, sich zusammenzutun und ihre Rechte gegenüber der Universität und anderen Stellen durchzusetzen. 
+      Mehr dazu findest du hier: [AStA](https://asta.tu-berlin.de/)
+  utter_freitagsrunde:
+  - text: |-
+      Freitagsrunde ist eine Studierendeninitiative an der Fakultät IV und zur Zeit die unipolitische Vertretung all der Studiengänge (Informatik, Technische Informatik, Wirtschaftsinformatik, Medieninformatik, Elektrotechnik, Automotive Systems und Computational Neuroscience). 
+      Mehr findest du hier: https://wiki.freitagsrunde.org/Hauptseite
+  utter_sekretariat:
+  - condition:
+    - name: language
+      type: slot
+      value: english
+    text: |-
+      The office of student affairs of Technische Universität Berlin combines all application and enrollment services for students and prospective students as well as all central student administration services.
+      You can find more details here: [Office_of_Student_Affairs](https://www.tu.berlin/en/studierendensekretariat)
+  - text: |-
+      Das Studierendensekretariat der Technischen Universität Berlin bündelt alle Services für Studierende und Studienbewerber*innen rund um die Bewerbung und Immatrikulation sowie alle zentralen Dienstleistungen der Studierendenverwaltung. 
+      Mehr dazu findest du hier: [Studierendensekretariat](https://www.tu.berlin/studierendensekretariat)
+  utter_career_service:
+  - condition:
+    - name: language
+      type: slot
+      value: english
+    text: |-
+      The career service is the central institution for students and graduates of all degree programmes on issues related to job search, soft skills and career planning.
+      You can find more details here: [Career_Service](https://www.tu.berlin/en/careerservice)
+  - text: |-
+      Der Career Service ist die zentrale Anlaufstelle für Studierende und Absolvent*innen aller Studiengänge zu Fragen rund um Praxiserfahrung im In- und Ausland, überfachliche Schlüsselkompetenzen sowie Jobsuche, Berufseinstieg und Karriereplanung. 
+      Mehr dazu findest du hier: [Career_Service](https://www.tu.berlin/careerservice)
+  utter_allgemeine_studienberatung:
+  - buttons:
+    - payload: /detail_allgemeine_studienberatung
+      title: More
+    condition:
+    - name: language
+      type: slot
+      value: english
+    text: |-
+      The Academic Advising Service support both before and during the studies with individual advising sessions, group events, literature and can put you in touch with the right person to help you with specific concerns.
+  - buttons:
+    - payload: /detail_allgemeine_studienberatung
+      title: Mehr
+    text: |-
+      Die Allgemeine Studienberatung unterstützt bei der Orientierung vor dem Studium und auch währenddessen - über Einzelberatung, Gruppenveranstaltungen, Infomaterialien oder auch die Vermittlung an Ansprechpartner*innen für spezifische Belange.
+  utter_detail_allgemeine_studienberatung:
+  - condition:
+    - name: language
+      type: slot
+      value: english
+    text: |-
+      The services also include psychological counseling, advising for parenting students, supporting students with disabilities or chronic illnesses as well as a range of offers from the Educational Outreach Coordination Office.
+      You can find more details here: [Academic_Advising_Service](https://www.tu.berlin/en/studienberatung)
+  - text: |-
+      Zum Spektrum der Services gehören auch die psychologische Beratung, die Beratung für Studierende mit Kind, die Unterstützung beim Studieren mit Beeinträchtigungen oder chronischen Krankheiten sowie die Angebote des Schulbüros. 
+      Mehr dazu findest du hier: [Allgemeine_Studienberatung](https://www.tu.berlin/studienberatung)
+  utter_studienfachberatung:
+  - buttons:
+    - payload: /detail_studienfachberatung
+      title: More
+    condition:
+    - name: language
+      type: slot
+      value: english
+    text: |-
+      The student advisory service is here to help current and prospective students with any questions regarding their respective courses of study.
+  - buttons:
+    - payload: /detail_studienfachberatung
+      title: Mehr
+    text: |-
+      Die Studienfachberatung beschäftigt sich hauptsächlich mit der Beratung von Studierenden und Studieninteressierten des jeweiligen Studienganges.
+  utter_detail_studienfachberatung:
+  - condition:
+    - name: language
+      type: slot
+      value: english
+    text: |-
+      The counsellors are students themselves, are experienced in different courses and can help with specific inquiries regarding the course organisation and contents. Frequent topics are: Questions regarding study and examination regulations, switching degree programs or universities and organisation of studies. 
+      You can find more here: [Course_Guidance](https://www.tu.berlin/en/studying/themenportal-studieren/2020/juli/course-guidance)
+  - text: |-
+      Die Beraterinnen und Berater sind selbst Studierende, haben Erfahrung aus diversen Veranstaltungen und helfen bei spezifischen organisatorischen (und inhaltlichen) Fragen weiter. Häufige Themen sind: Umgang mit Studien- und Prüfungsordnungen, Studiengangs- und Universitätswechsel und die Gliederung des Studiums. 
+      Mehr findest du hier: [Studienfachberatung](https://www.tu.berlin/studieren/studienfachberatung)
+#  utter_who_r_u:
+#  - condition:
+#    - name: language
+#      type: slot
+#      value: english
+#    text: |-
+#      I'm the Mentor bot, and I could answer general questions about the organisations of TU Berlin.
+#  - text: |-
+#      Ich bin der Mentor Bot. Wenn Du Fragen dazu hast was ein Prüfungsausschuss ist oder wofür QISPOS benutzt wird, dann helfe ich Dir weiter.
+#  utter_usage:
+#  - condition:
+#    - name: language
+#      type: slot
+#      value: english
+#    text: |-
+#      I can assist you with a range of services, including information about the office of student affairs, the examination board, and more. You can ask me questions about these services. For example, "What is MOSES" or "What does the examination board do".
+#  - text: |-
+#      Ich kann dir eine Reihe von Dienstleistungen anbieten, darunter Informationen über unser Studentenbüro, den Prüfungsausschuss und vieles mehr. Du kannst mir Fragen zu diesen Dienstleistungen stellen. Zum Beispiel: "Was ist MOSES" oder "Was macht der Prüfungsausschuss".
+  utter_people_search:
+    - condition:
+        - name: language
+          type: slot
+          value: english
+      text: |-
+        There is a [staff search](https://www.tu.berlin/en/working-at-tu-berlin/offices-representatives/staff-directory) for the TU Berlin, with which you can search for employees at the TU.
+    - text: |-
+        Es gibt für die TU Berlin eine [Personensuche](https://www.tu.berlin/arbeiten/zustaendigkeiten/personensuche), mit der du nach Mitarbeitenden an der TU suchen kannst.
+  utter_cafe:
+    - condition:
+        - name: language
+          type: slot
+          value: english
+      text: |-
+        On the website you will find information about the refectories and cafeterias on the campus of the TU Berlin: [Canteens & cafeterias](https://www.tu.berlin/en/studying/university-life/canteens-cafeterias)
+    - text: |-
+        Auf der Webseite findest du die Informationen über die Mensen und Cafeterien auf dem Campus der TU Berlin: [Mensen & Cafeterien](https://www.tu.berlin/studieren/uni-leben/mensen-cafeterien)
+  utter_application_status:
+    - condition:
+        - name: language
+          type: slot
+          value: english
+      text: |-
+        The status of an application for a master's program can be found [here](https://zulapp.zuv.tu-berlin.de/qisserver/rds?state=user&type=0).
+        
+        Information about the status of an application for a bachelor's program national (prospective students with a German higher education entrance qualification) can be found [here](https://www.hochschulstart.de/informieren-planen/terminuebersicht#c3236). 
+        
+        If you want to know about the status of an application for a bachelor's program international (prospective students with an international higher education entrance qualification), the information is [here](https://www.tu.berlin/en/i-a-office-of-student-affairs/bachelors-application-enrollment/prospective-students-with-an-international-higher-education-entrance-qualification/application).
+        
+        If it's an urgent matter, please directly contact the Office of Student Affairs via email or virtual office hours: [link](https://www.tu.berlin/en/studierendensekretariat/contact-office-hours-1). However, please note that the application processing can take some time. Thank you for your patience and understanding.
+    - text: |-
+        Den Stand der Bewerbung für einen Masterstudiengang kannst du [hier](https://zulapp.zuv.tu-berlin.de/qisserver/rds?state=user&type=0) nachsehen.
+        
+        Den Stand der Bewerbung für einen Bachelorstudiengang National (Studieninteressierte mit deutschen Bildungsnachweisen) findest du auf [diesen](https://www.hochschulstart.de/informieren-planen/terminuebersicht#c3236) Seiten.
+        
+        Über den Stand der Bewerbung für einen Bachelorstudiengang International (Studieninteressierte mit ausländischen Bildungsnachweisen) kannst du dich [hier](https://www.tu.berlin/studierendensekretariat/bewerbung-einschreibung-bachelor/studieninteressierte-mit-auslaendischen-bildungsnachweisen/bewerbung) informieren.
+        
+        Sollte es sich um eine dringende Angelegenheit handeln, kontaktiere bitte direkt das Studierendensekretariat per E-Mail oder während der virtuellen Sprechstunden: [Link](https://www.tu.berlin/studierendensekretariat/kontakt-sprechzeiten). Bitte habe jedoch Verständnis dafür, dass der Bearbeitungsprozess für Bewerbungen einige Zeit in Anspruch nehmen kann. Vielen Dank für deine Geduld und dein Verständnis.
+  utter_exam_team:
+    - condition:
+        - name: language
+          type: slot
+          value: english
+      text: |-
+        On the website you will find information about the examination office according to your study program: [Contact Person and Teams in the Examination Office](https://www.tu.berlin/en/studying/organizing-your-studies/examinations/contact-teams)
+    - text: |-
+        Auf der Webseite findest du Informationen über das Prüfungsteam deines Studiengangs: [Ansprechpartner und Teams im Referat Prüfungen](https://www.tu.berlin/studieren/studienorganisation/pruefungen/kontakt-teams)
+
+actions: []
+forms: {}
+e2e_actions: []

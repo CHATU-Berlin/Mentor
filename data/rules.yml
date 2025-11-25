@@ -1,0 +1,118 @@
+version: "3.1"
+
+rules:
+
+- rule: isis answer
+  steps:
+  - intent: isis
+  - action: utter_isis
+
+- rule: isis detail
+  steps:
+  - intent: detail_isis
+  - action: utter_detail_isis
+
+- rule: moses detail
+  steps:
+  - intent: detail_moses
+  - action: utter_detail_moses
+
+- rule: qispos detail
+  steps:
+  - intent: detail_qispos
+  - action: utter_detail_qispos
+
+- rule: pruefungsausschuss detail
+  steps:
+  - intent: detail_pruefungsausschuss
+  - action: utter_detail_pruefungsausschuss
+
+- rule: asta detail
+  steps:
+  - intent: detail_asta
+  - action: utter_detail_asta
+
+- rule: allgemeine studienberatung detail
+  steps:
+  - intent: detail_allgemeine_studienberatung
+  - action: utter_detail_allgemeine_studienberatung
+
+- rule:  studienfachberatung detail
+  steps:
+  - intent: detail_studienfachberatung
+  - action: utter_detail_studienfachberatung
+
+- rule: moses answer
+  steps:
+  - intent: moses
+  - action: utter_moses
+
+- rule: qispos answer
+  steps:
+  - intent: qispos
+  - action: utter_qispos
+
+- rule: pruefungsausschuss answer
+  steps:
+    - intent: pruefungsausschuss
+    - action: utter_pruefungsausschuss
+
+- rule: asta answer
+  steps:
+    - intent: asta
+    - action: utter_asta
+
+- rule: freitagsrunde answer
+  steps:
+    - intent: freitagsrunde
+    - action: utter_freitagsrunde
+
+- rule: Studierendensekretariat answer
+  steps:
+    - intent: sekretariat
+    - action: utter_sekretariat
+
+- rule: career service answer
+  steps:
+    - intent: career_service
+    - action: utter_career_service
+
+- rule: allgemeine Studienberatung answer
+  steps:
+    - intent: allgemeine_studienberatung
+    - action: utter_allgemeine_studienberatung
+
+- rule: Studienfachberatung answer
+  steps:
+    - intent: studienfachberatung
+    - action: utter_studienfachberatung
+
+#- rule: who are you answer
+#  steps:
+#    - intent: who_r_u
+#    - action: utter_who_r_u
+
+- rule: cafe and cafeteria
+  steps:
+    - intent: essen
+    - action: utter_cafe
+
+#- rule: usage answer
+#  steps:
+#    - intent: usage
+#    - action: utter_usage
+
+- rule: people search answer
+  steps:
+    - intent: people_search
+    - action: utter_people_search
+
+- rule: application status
+  steps:
+    - intent: application_status
+    - action: utter_application_status
+
+- rule: examination team
+  steps:
+    - intent: exam_team
+    - action: utter_exam_team
